@@ -1,0 +1,12 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/research", "destination": "/static-api/research.json" },
+    { "source": "/research", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/static-api/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+  ]
+}
